@@ -1,4 +1,4 @@
-import * as colors from "colors/safe";
+import { styleText } from "node:util";
 import minimist from "minimist";
 import createDebug from "debug";
 
@@ -10,7 +10,7 @@ const pkg = require("../package.json");
 const debug = createDebug("github-track-followers:cli");
 
 function showHelp(): void {
-    console.log(`Usage: cli -u <username> [-f <format>]
+    console.log(`Usage: github-track-followers -u <username> [-f <format>]
 
 ${pkg.description}
 
@@ -18,7 +18,11 @@ Options:
   -V, --version            output the version number
   -u, --username <string>  fetch GitHub followers of this user
   -f, --format <string>    output format: json, plain (default: "${defaultFormat}")
-  -h, --help               display help for command`);
+  -h, --help               display help for command
+
+Environment:
+  GITHUB_TOKEN             GitHub token sent as "Authorization: Bearer"
+                           (raises the API limit from 60 to 5000 requests/h)`);
 }
 
 export function run(args: string[] = process.argv.slice(2)): void {
@@ -52,7 +56,9 @@ export function run(args: string[] = process.argv.slice(2)): void {
 
     // Validate required username
     if (!argv.username) {
-        console.error(colors.red("Missing required argument: -u, --username"));
+        console.error(
+            styleText("red", "Missing required argument: -u, --username")
+        );
         showHelp();
         process.exit(2);
     }
@@ -60,7 +66,8 @@ export function run(args: string[] = process.argv.slice(2)): void {
     // Validate format
     if (argv.format && !serializersMap.hasOwnProperty(argv.format)) {
         console.error(
-            colors.red(
+            styleText(
+                "red",
                 `Invalid format: "${argv.format}". Use one of: ${Object.keys(
                     serializersMap
                 ).join(", ")}`

@@ -57,6 +57,23 @@ github-track-followers -u piecioshka -f json
 ]
 ```
 
+### ➡️ Use case: Authenticate with a GitHub token
+
+Without a token GitHub allows 60 requests per hour per IP address, and every
+100 followers cost one request. Set `GITHUB_TOKEN` to send it as
+`Authorization: Bearer <token>` and raise the limit to 5000 requests per hour.
+The token is never printed in logs or error messages.
+
+```bash
+GITHUB_TOKEN=<token> github-track-followers -u piecioshka
+```
+
+With [GitHub CLI](https://cli.github.com) installed:
+
+```bash
+GITHUB_TOKEN=$(gh auth token) github-track-followers -u piecioshka
+```
+
 ### ➡️ Use case: Enter to debug mode (eg. display requests)
 
 ```bash
@@ -71,7 +88,7 @@ DEBUG="*" github-track-followers -u piecioshka
 ```bash
 github-track-followers -u not-found-username-iu1h23j
 
-Not found
+Not Found
 ```
 
 _Solution_: maybe you have typo?
@@ -79,15 +96,15 @@ _Solution_: maybe you have typo?
 </details>
 
 <details>
-<summary>ERROR: Too many request in one day per one IP address</summary>
+<summary>ERROR: Too many requests per hour from one IP address</summary>
 
 ```bash
 github-track-followers -u piecioshka
 
-API rate limit exceeded for 999.999.999.999. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)
+GitHub API rate limit exceeded. Limit resets at 2026-12-01 18:45 UTC. Set GITHUB_TOKEN to raise the limit from 60 to 5000 requests per hour.
 ```
 
-_Solution_: you should rest though next 24 hours?
+_Solution_: wait until the reset time or set `GITHUB_TOKEN` (see above).
 
 </details>
 

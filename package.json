@@ -16,21 +16,17 @@
         "build": "tsc",
         "test": "vitest run",
         "coverage": "vitest run --coverage",
-        "prepublishOnly": "npm run build"
+        "prepack": "npm run build"
     },
     "dependencies": {
-        "colors": "^1.4.0",
         "debug": "^4.4.0",
-        "minimist": "^1.2.8",
-        "superagent": "^10.1.1"
+        "minimist": "^1.2.8"
     },
     "devDependencies": {
         "@types/debug": "^4.1.12",
         "@types/minimist": "^1.2.5",
         "@types/node": "^22.9.0",
-        "@types/superagent": "^8.1.9",
         "@vitest/coverage-v8": "^2.1.5",
-        "nock": "^13.5.6",
         "typescript": "^5.6.3",
         "vitest": "^2.1.5"
     },
@@ -39,7 +35,7 @@
         "url": "git+ssh://git@github.com/piecioshka/github-track-followers.git"
     },
     "engines": {
-        "node": ">=16"
+        "node": ">=20.12"
     },
     "main": "index.js",
     "types": "types/index.d.ts",
